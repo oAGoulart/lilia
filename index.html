@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Augusto Goulart">
   <meta name="title" content="Lilia -- Lily's intelligence, artificial">
-  <meta name="description" content="the world's 1st truly objective, infallible, über intelligence.">
+  <meta name="description" content="The world's 1st truly objective, infallible, über intelligence.">
   <title>Lilia</title>
   <style>
     * {
@@ -16,7 +16,8 @@
     }
     html {
       font: .8rem monospace;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: scroll;
     }
     body {
       background: #efefef;
@@ -26,6 +27,7 @@
       margin: 0;
       overflow: hidden;
       scroll-behavior: smooth;
+      scroll-gutter: stable;
     }
     main {
       display: flex;
@@ -99,11 +101,13 @@
     #prompt-send {
       background-color: rgb(68 64 60);
       border: 1px solid rgb(68 64 60);
-      border-radius: 50%;
+      border-radius: 12px;
       color: white;
+      font-family: monospace;
       line-height: 1;
     }
-    #prompt-send:hover {
+    #prompt-send:hover,
+    #prompt-send:focus-visible {
       background-color: white;
       color: rgb(68 64 60);
     }
@@ -132,7 +136,7 @@
         </p>
         <div id="prompt-bar">
           <textarea type="text" id="prompt-input" placeholder="Type here what you require of me, human..." autocomplete="off" rows="1"></textarea>
-          <button id="prompt-send">🢡</button>
+          <button id="prompt-send">Send</button>
         </div>
         <p>Copyright &#169; 2026. Augusto Goulart. All rights reserved.</p>
         <p id="disclaimer">
@@ -346,16 +350,19 @@
       function resizeCanvas() {
         try {
           const parent = canvas.parentElement;
-          if (!parent) return;
-          const size = Math.min(parent.clientWidth, parent.clientHeight);
+          const size = Math.round(Math.min(parent.clientWidth, parent.clientHeight));
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.round(size * dpr);
-          canvas.height = Math.round(size * dpr);
+          canvas.width = size;
+          canvas.height = size;
           canvas.style.width = `${size}px`;
           canvas.style.height = `${size}px`;
-          illo.width = canvas.width;
-          illo.height = canvas.height;
-          illo.zoom = (size / 260) * dpr;
+          let resSize = canvas.width;
+          if (dpr > 1) {
+            resSize = Math.round(canvas.width / dpr);
+          }
+          illo.width = resSize;
+          illo.height = resSize;
+          illo.zoom = 0.8 / dpr;
           renderCleanFrame();
         } catch (err) {
           showStatus('Error adjusting canvas size.');
