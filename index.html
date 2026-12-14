@@ -16,8 +16,7 @@
     }
     html {
       font: .8rem monospace;
-      overflow-x: hidden;
-      overflow-y: scroll;
+      overflow: hidden;
     }
     body {
       background: #efefef;
@@ -25,7 +24,8 @@
       background-size: 4em 4em;
       color: rgb(68 64 60);
       margin: 0;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: scroll;
       scroll-behavior: smooth;
       scrollbar-gutter: stable;
     }
@@ -40,6 +40,22 @@
     }
     div.layout {
       height: 100vh;
+    }
+    div.chat-response .chat-title {
+      align-items: center;
+      display: flex;
+    }
+    div.chat-response .chat-title > span {
+      margin-left: 1rem;
+    }
+    div.chat-response .chat-title img + span {
+      font-weight: bold;
+      font-size: 1.4rem;
+      margin-left: 1rem;
+    }
+    div.chat-response .chat-title img {
+      height: 31px;
+      width: 31px;
     }
     .zdog-canvas {
       cursor: grab;
@@ -85,6 +101,12 @@
     #prompt-chat {
       flex-grow: 1;
     }
+    #prompt-chat .chat-response {
+      text-align: left;
+    }
+    #prompt-chat .user-response {
+      text-align: right;
+    }
     #prompt-cur {
       margin: .25rem .5rem;
       text-align: left;
@@ -117,17 +139,16 @@
   <div class="layout">
     <main>
       <div id="about-lilia">
-        <div id="canvas-wrap">
+        <div id="canvas-wrap" aria-hidden="true">
           <canvas id="cat-canvas" class="zdog-canvas"></canvas>
         </div>
         <h1 class="title">this is... LILIA</h1>
         <h2 class="subtitle">Lily's intelligence, artificial;</h2>
         <p class="abstract">
-          the world's <b>1st</b> truly objective, infallible, <i>über intelligence.</i>
+          the world's <b>1st</b> truly objective, infallible, <i>über intelligence.</i><br>...
         </p>
       </div>
       <div id="prompt-chat">
-        ...
       </div>
       <div id="chatbox">
         <p id="prompt-cur">
@@ -396,6 +417,31 @@
       }
       animate();
     }
+    function addUserResponse(chatDivEl, userText) {
+      const resDivEl = document.createElement('div');
+      resDivEl.classList.add('user-response');
+      resDivEl.innerHTML = `
+        <p>
+          <span>${userText}</span>
+        </p>`;
+      chatDivEl.appendChild(resDivEl);
+    }
+    function addChatResponse(chatDivEl) {
+      const resDivEl = document.createElement('div');
+      resDivEl.classList.add('chat-response');
+      resDivEl.innerHTML = `
+        <div class="chat-title">
+          <img src="lilia.png" aria-hidden="true">
+          <span>LILIA-8 Bremsstrahlung</span>
+          <span>[&gamma;-phase]</span>
+        </div>
+        <p>
+          Meow!<br>
+          Proin blandit lacinia ex, ut faucibus odio commodo id. Ut pharetra ac felis ac viverra. Vestibulum dignissim eros eros, vel tristique mauris hendrerit ut. Praesent vehicula sed massa eu gravida.
+        </p>
+        <p style="text-align: center;">...</p>`;
+      chatDivEl.appendChild(resDivEl);
+    }
     const syncFilteredTitle = function (fullText) {
       const targetEl = document.getElementById('bar-title');
       const words = fullText.trim().split(/\s+/)
@@ -405,12 +451,18 @@
         .toWellFormed().slice(0, 128) || 'none';
     }
     const initChat = function () {
+      const aboutDivEl = document.getElementById('about-lilia');
+      const chatDivEl = document.getElementById('prompt-chat');
       const chatTextEl = document.getElementById('prompt-input');
       const sendBtnEl = document.getElementById('prompt-send');
       sendBtnEl.addEventListener('click', function (e) {
         if (chatTextEl.value === '') return;
-        syncFilteredTitle(chatTextEl.value);
+        const promptText = chatTextEl.value;
         chatTextEl.value = '';
+        aboutDivEl.hidden = true;
+        syncFilteredTitle(promptText);
+        addUserResponse(chatDivEl, promptText);
+        addChatResponse(chatDivEl);
       });
     }
     if (document.readyState === 'loading') {

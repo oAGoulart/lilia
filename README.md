@@ -5,7 +5,7 @@
 The world's *1st* truly objective, infallible, intelligence.
 Lilia is an _über_ intelligence, fully capable of cognitive reasoning.
 
-Currently in gamma-testing phase!
+Currently in gamma-testing phase! Model: _LILIA-8 Bremsstrahlung_.
 
 > [!NOTE]
 > This is a satirical piece of work and should not be taken seriously.
