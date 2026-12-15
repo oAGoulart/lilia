@@ -74,7 +74,8 @@
     #canvas-wrap {
       animation: canvas-rot 6s linear infinite;
       aspect-ratio: 1/1;
-      background: repeating-linear-gradient(30deg in hsl longer hue, red 0 50%) 0/400%;
+      background-image: repeating-linear-gradient(30deg in hsl longer hue, red 0 50%);
+      background-size: 400%;
       border-radius: 20px;
       margin: 1rem auto;
       max-width: 14rem;
@@ -160,7 +161,7 @@
           <span id="bar-title" style="text-transform: capitalize;">none</span>
         </p>
         <div id="prompt-bar">
-          <textarea type="text" id="prompt-input" placeholder="Type here what you require of me, human..." autocomplete="off" rows="1"></textarea>
+          <textarea id="prompt-input" placeholder="Type here what you require of me, human..." autocomplete="off" rows="1"></textarea>
           <button id="prompt-send">Send</button>
         </div>
         <p>Copyright &#169; 2026. Augusto Goulart. All rights reserved.</p>
