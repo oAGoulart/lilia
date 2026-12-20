@@ -431,7 +431,7 @@
         </p>`;
       chatDivEl.appendChild(resDivEl);
     }
-    function addChatResponse(chatDivEl) {
+    function addChatResponse(chatDivEl, chatText) {
       const resDivEl = document.createElement('div');
       resDivEl.classList.add('chat-response');
       resDivEl.innerHTML = `
@@ -440,20 +440,98 @@
           <span>LILIA-8 Bremsstrahlung</span>
           <span>[&gamma;-phase]</span>
         </div>
-        <p>
-          Meow!<br>
-          Proin blandit lacinia ex, ut faucibus odio commodo id. Ut pharetra ac felis ac viverra. Vestibulum dignissim eros eros, vel tristique mauris hendrerit ut. Praesent vehicula sed massa eu gravida.
-        </p>
+        <p>${chatText}</p>
         <p style="text-align: center;">...</p>`;
       chatDivEl.appendChild(resDivEl);
     }
-    const syncFilteredTitle = function (fullText) {
-      const targetEl = document.getElementById('bar-title');
-      const words = fullText.trim().split(/\s+/)
+    const QWERTY_COORDS = {
+      q: [0.0, 0], w: [1.0, 0], e: [2.0, 0], r: [3.0, 0], t: [4.0, 0], y: [5.0, 0],
+      u: [6.0, 0], i: [7.0, 0], o: [8.0, 0], p: [9.0, 0], // 1st row
+      a: [0.25, 1], s: [1.25, 1], d: [2.25, 1], f: [3.25, 1], g: [4.25, 1],
+      h: [5.25, 1], j: [6.25, 1], k: [7.25, 1], l: [8.25, 1],  // 2nd row
+      z: [0.75, 2], x: [1.75, 2], c: [2.75, 2], v: [3.75, 2], b: [4.75, 2],
+      n: [5.75, 2], m: [6.75, 2], // 3rd row
+    };
+    const MAX_KEYBOARD_DISTANCE = Math.hypot(8, 2);
+    function qwertySubstitutionCost(a, b) {
+      const charA = a.toLowerCase();
+      const charB = b.toLowerCase();
+      if (charA === charB) return 0;
+      const coordA = QWERTY_COORDS[charA];
+      const coordB = QWERTY_COORDS[charB];
+      if (!coordA || !coordB) return 0.5;
+      const dx = coordA[0] - coordB[0];
+      const dy = coordA[1] - coordB[1];
+      const euclideanDist = Math.hypot(dx, dy);
+      return (euclideanDist / MAX_KEYBOARD_DISTANCE) * 2.0;
+    }
+    function qwertyLevenshtein(source, target) {
+      const insertCost = 0.5;
+      const deleteCost = 0.5;
+      const m = source.length;
+      const n = target.length;
+      if (m === 0) return n * insertCost;
+      if (n === 0) return m * deleteCost;
+      let prevRow = new Array(n + 1);
+      let currRow = new Array(n + 1);
+      for (let j = 0; j <= n; j++) {
+        prevRow[j] = j * insertCost;
+      }
+      for (let i = 1; i <= m; i++) {
+        currRow[0] = i * deleteCost;
+        const charA = source[i - 1];
+        for (let j = 1; j <= n; j++) {
+          const charB = target[j - 1];
+          const subCost = qwertySubstitutionCost(charA, charB);
+          const deletion = prevRow[j] + deleteCost;
+          const insertion = currRow[j - 1] + insertCost;
+          const substitution = prevRow[j - 1] + subCost;
+          currRow[j] = Math.min(deletion, insertion, substitution);
+        }
+        [prevRow, currRow] = [currRow, prevRow];
+      }
+      return Number(prevRow[n].toFixed(4));
+    }
+    function extractKeywords(fullText) {
+      return fullText.trim().split(/\s+/)
         .map((word) => word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''))
         .filter((word) => [...word].length > 4);
+    }
+    function syncFilteredTitle(words) {
+      const targetEl = document.getElementById('bar-title');
       targetEl.textContent = words.slice(0, 4).join(' ')
         .toWellFormed().slice(0, 128) || 'none';
+    }
+    const RESPONSES = [
+      {
+        keywords: [
+          ["create"], ["double"], ["chocolate"], ["cookie"]
+        ],
+        output: "Here's your cookie!"
+      }
+    ];
+    function findChatResponse(words) {
+      const n = words.length;
+      if (n === 0) return "You're dumb!";
+      const distanceThreshold = 0.5 + n / 10;
+      for (const r of RESPONSES) {
+        let missingWords = Math.abs(r.keywords.length - n);
+        for (let i = 0; i < Math.min(r.keywords.length, n); i++) {
+          if (missingWords > 1) break;
+          const word = words[i];
+          let minDistance = Infinity;
+          for (let j = 0; j < r.keywords[i].length; j++) {
+            const keyword = r.keywords[i][j];
+            const distance = qwertyLevenshtein(word, keyword);
+            if (distance > distanceThreshold) continue;
+            minDistance = distance;
+          }
+          if (minDistance === Infinity) missingWords++;
+        }
+        if (missingWords > 1) continue;
+        return r.output;
+      }
+      return "Meow??";
     }
     const initChat = function () {
       const aboutDivEl = document.getElementById('about-lilia');
@@ -463,11 +541,12 @@
       sendBtnEl.addEventListener('click', function (e) {
         if (chatTextEl.value === '') return;
         const promptText = chatTextEl.value;
+        const promptKeywords = extractKeywords(promptText);
         chatTextEl.value = '';
         aboutDivEl.hidden = true;
-        syncFilteredTitle(promptText);
+        syncFilteredTitle(promptKeywords);
         addUserResponse(chatDivEl, promptText);
-        addChatResponse(chatDivEl);
+        addChatResponse(chatDivEl, findChatResponse(promptKeywords));
       });
     }
     if (document.readyState === 'loading') {
