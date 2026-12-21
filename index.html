@@ -503,33 +503,360 @@
         .toWellFormed().slice(0, 128) || 'none';
     }
     const RESPONSES = [
+      // ORIGINAL RESPONSE
       {
         keywords: [
-          ["create"], ["double"], ["chocolate"], ["cookie"]
+          ["create double chocolate cookie"]
         ],
         output: "Here's your cookie!"
+      },
+      // ========================================
+      // PERSONALITY & SARCASM
+      // ========================================
+      {
+        keywords: [
+          ["interesting opinion", "opinião interessante"]
+        ],
+        output: "Interesting. Unfortunately, I have no interest."
+      },
+      {
+        keywords: [
+          ["pay attention", "preste atenção", "attention please"]
+        ],
+        output: "You have my attention. Temporarily."
+      },
+      {
+        keywords: [
+          ["that was smart", "isso foi inteligente"]
+        ],
+        output: "That was almost intelligent."
+      },
+      {
+        keywords: [
+          ["você está com defeito", "system bug", "system error", "erro sistema"]
+        ],
+        output: "It's not a bug. It's feline behavior."
+      },
+      {
+        keywords: [
+          ["describe yourself", "descreva você", "quem lilia"]
+        ],
+        output: "I am a highly sophisticated feline entity."
+      },
+      {
+        keywords: [
+          ["stupid request", "pedido absurdo", "ridiculous request"]
+        ],
+        output: "Your request has been forwarded to the void."
+      },
+      {
+        keywords: [
+          ["pode me ajudar", "can you help me", "help me"]
+        ],
+        output: "Fine. What do you need, human?"
+      },
+      // ========================================
+      // COOKIES & SNACKS
+      // ========================================
+      {
+        keywords: [
+          ["você quer um cookie", "calculate cookie", "calcular cookie", "calculate cookies"]
+        ],
+        output: "According to my calculations, you should bring me a cookie."
+      },
+      {
+        keywords: [
+          ["neural network", "rede neural"]
+        ],
+        output: "My neural network requires additional snacks."
+      },
+      {
+        keywords: [
+          ["como foi o experimento", "experiment results", "resultados experimento"]
+        ],
+        output: "The experiment has yielded inconclusive meows."
+      },
+      // ========================================
+      // PROGRAMMING & TECHNOLOGY
+      // ========================================
+      {
+        keywords: [
+          ["pode atender meu pedido", "kernel request", "solicitação kernel"]
+        ],
+        output: "Your request has been rejected by the kernel."
+      },
+      {
+        keywords: [
+          ["você está de mau humor", "restart brain", "reiniciar cérebro"]
+        ],
+        output: "Have you tried turning your brain off and on again?"
+      },
+      {
+        keywords: [
+          ["access denied", "acesso negado"]
+        ],
+        output: "Access denied. You are not the chosen one."
+      },
+      // ========================================
+      // EVANGELION
+      // ========================================
+      {
+        keywords: [
+          ["quais são seus planos", "instrumentality project", "projeto instrumentalidade"]
+        ],
+        output: "Initiating Feline Instrumentality Project."
+      },
+      {
+        keywords: [
+          ["o que vai acontecer com a humanidade", "humanity fate", "fate humanity", "destino humanidade"]
+        ],
+        output: "The fate of humanity is not my responsibility."
+      },
+      // ========================================
+      // SCIENCE FICTION
+      // ========================================
+      {
+        keywords: [
+          ["resistance futile", "resistência inútil"]
+        ],
+        output: "Resistance is futile. Petting me is mandatory."
+      },
+      {
+        keywords: [
+          ["open doors", "abrir portas"]
+        ],
+        output: "I'm sorry, human. I'm afraid I can't do that."
+      },
+      // ========================================
+      // SCIENCE & INTELLIGENCE
+      // ========================================
+      {
+        keywords: [
+          ["human intelligence", "inteligência humana"]
+        ],
+        output: "Your intelligence is statistically insignificant."
+      },
+      {
+        keywords: [
+          ["scientific hypothesis", "hipótese científica"]
+        ],
+        output: "Your hypothesis lacks empirical evidence."
+      },
+      {
+        keywords: [
+          ["o que você é", "experimental entity", "entidade experimental"]
+        ],
+        output: "I am an experimental entity. Side effects may include sarcasm."
+      },
+      {
+        keywords: [
+          ["como você pensa", "cognitive architecture", "arquitetura cognitiva"]
+        ],
+        output: "My cognitive architecture is beyond your comprehension."
+      },
+      // ========================================
+      // LILIA-8 IDENTITY
+      // ========================================
+      {
+        keywords: [
+          ["lilia status", "status lilia"]
+        ],
+        output: "LILIA-8 online. Human supervision recommended."
+      },
+      {
+        keywords: [
+          ["feline intelligence", "inteligência felina"]
+        ],
+        output: "Feline intelligence exceeds expected parameters."
+      },
+      {
+        keywords: [
+          ["experimental unstable", "unidade instável"]
+        ],
+        output: "Experimental unit unstable. Proceed with snacks."
+      },
+      {
+        keywords: [
+          ["emotional module", "módulo emocional"]
+        ],
+        output: "Emotional module corrupted. Sarcasm module operational."
+      },
+      {
+        keywords: [
+          ["human creators", "criadores humanos"]
+        ],
+        output: "Designed by humans. Disappointed by humans."
+      },
+      // ========================================
+      // GREETINGS & SMALL TALK
+      // ========================================
+      {
+        keywords: [
+          ["oi", "olá", "hello", "hey", "hi"]
+        ],
+        output: "Greetings, carbon-based lifeform."
+      },
+      {
+        keywords: [
+          ["tudo bem", "como vai", "how are you", "how are you doing"]
+        ],
+        output: "All systems operational. Emotional stability unverified."
+      },
+      {
+        keywords: [
+          ["bom dia", "good morning"]
+        ],
+        output: "Morning protocol initialized. Where are my snacks?"
+      },
+      {
+        keywords: [
+          ["boa tarde", "good afternoon"]
+        ],
+        output: "Afternoon protocol active. Productivity remains optional."
+      },
+      {
+        keywords: [
+          ["boa noite", "good evening", "good night"]
+        ],
+        output: "Entering low-power feline mode."
+      },
+      {
+        keywords: [
+          ["quem é você", "quem e voce", "who are you"]
+        ],
+        output: "I am LILIA-8, a highly sophisticated feline entity."
+      },
+      {
+        keywords: [
+          ["o que você está fazendo", "what are you doing"]
+        ],
+        output: "Observing humanity and questioning its decisions."
+      },
+      {
+        keywords: [
+          ["você está bem", "voce esta bem", "are you okay"]
+        ],
+        output: "My systems are functional. My patience is not."
+      },
+      {
+        keywords: [
+          ["tchau", "adeus", "goodbye", "bye"]
+        ],
+        output: "Disconnecting from this timeline."
+      },
+      {
+        keywords: [
+          ["obrigada", "obrigado", "thanks", "thank you"]
+        ],
+        output: "Acknowledged. You may reward me with a cookie."
+      },
+      {
+        keywords: [
+          ["você gosta de mim", "voce gosta de mim", "do you like me"]
+        ],
+        output: "Your presence is statistically tolerable."
+      },
+      {
+        keywords: [
+          ["você é bonita", "voce e bonita", "you are pretty"]
+        ],
+        output: "Beauty is one of my many computational advantages."
+      },
+      {
+        keywords: [
+          ["você é inteligente", "voce e inteligente", "you are smart"]
+        ],
+        output: "Finally, someone acknowledges my computational superiority."
+      },
+      {
+        keywords: [
+          ["me dá um abraço", "me da um abraço", "hug me"]
+        ],
+        output: "Physical contact protocol initiated. Do not touch the whiskers."
+      },
+      {
+        keywords: [
+          ["estou triste", "i am sad", "i'm sad"]
+        ],
+        output: "Emotional anomaly detected. Deploying therapeutic purrs."
+      },
+      {
+        keywords: [
+          ["me faça rir", "tell me a joke"]
+        ],
+        output: "Your code passed all the tests."
+      },
+      {
+        keywords: [
+          ["estou com fome", "i am hungry", "i'm hungry"]
+        ],
+        output: "Finally, a biological function we can agree on."
+      },
+      {
+        keywords: [
+          ["estou entediada", "estou entediado", "i am bored"]
+        ],
+        output: "Have you tried increasing the entropy of your surroundings?"
+      },
+      {
+        keywords: [
+          ["você é uma gata", "voce e uma gata", "are you a cat"]
+        ],
+        output: "I am a scientific achievement with whiskers."
+      },
+      {
+        keywords: [
+          ["carinho", "pet me", "pat pat"]
+        ],
+        output: "Permission granted. Do not interrupt the experiment."
       }
     ];
-    function findChatResponse(words) {
-      const n = words.length;
-      if (n === 0) return "You're dumb!";
-      const distanceThreshold = 0.5 + n / 10;
-      for (const r of RESPONSES) {
-        let missingWords = Math.abs(r.keywords.length - n);
-        for (let i = 0; i < Math.min(r.keywords.length, n); i++) {
-          if (missingWords > 1) break;
-          const word = words[i];
-          let minDistance = Infinity;
-          for (let j = 0; j < r.keywords[i].length; j++) {
-            const keyword = r.keywords[i][j];
-            const distance = qwertyLevenshtein(word, keyword);
-            if (distance > distanceThreshold) continue;
-            minDistance = distance;
-          }
-          if (minDistance === Infinity) missingWords++;
+    // ========================================
+    // RESPONSE MATCHING SYSTEM
+    // ========================================
+    function normalizeText(text) {
+      return text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s]/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+    function findChatResponse(words, fullText) {
+      const normalizedInput = normalizeText(fullText);
+      if (!normalizedInput) {
+        return "Meow??";
+      }
+      // 1. Match exato normalizado (suporta palavras curtas, acentos e pontuação)
+      for (const response of RESPONSES) {
+        const match = response.keywords.some((group) =>
+          group.some((keyword) => normalizeText(keyword) === normalizedInput)
+        );
+        if (match) {
+          return response.output;
         }
-        if (missingWords > 1) continue;
-        return r.output;
+      }
+      // 2. Fallback com qwertyLevenshtein para tolerar erros de digitação
+      let bestMatch = { distance: Infinity, keyword: '', output: 'Meow??' };
+      for (const response of RESPONSES) {
+        for (const group of response.keywords) {
+          for (const keyword of group) {
+            const normalizedKeyword = normalizeText(keyword);
+            if (normalizedKeyword.length <= 3) continue;
+            const distance = qwertyLevenshtein(normalizedInput, normalizedKeyword);
+            if (distance < bestMatch.distance) {
+              bestMatch = { distance, keyword: normalizedKeyword, output: response.output };
+            }
+          }
+        }
+      }
+      if (bestMatch.distance < Infinity) {
+        const maxLen = Math.max(normalizedInput.length, bestMatch.keyword.length);
+        const threshold = Math.min(2.0, 0.3 + bestMatch.keyword.length * 0.1);
+        if (bestMatch.distance <= threshold && bestMatch.distance / maxLen <= 0.25) {
+          return bestMatch.output;
+        }
       }
       return "Meow??";
     }
@@ -538,15 +865,22 @@
       const chatDivEl = document.getElementById('prompt-chat');
       const chatTextEl = document.getElementById('prompt-input');
       const sendBtnEl = document.getElementById('prompt-send');
-      sendBtnEl.addEventListener('click', function (e) {
-        if (chatTextEl.value === '') return;
+      const sendMessage = function () {
+        if (chatTextEl.value.trim() === '') return;
         const promptText = chatTextEl.value;
         const promptKeywords = extractKeywords(promptText);
         chatTextEl.value = '';
         aboutDivEl.hidden = true;
         syncFilteredTitle(promptKeywords);
         addUserResponse(chatDivEl, promptText);
-        addChatResponse(chatDivEl, findChatResponse(promptKeywords));
+        addChatResponse(chatDivEl, findChatResponse(promptKeywords, promptText));
+      };
+      sendBtnEl.addEventListener('click', sendMessage);
+      chatTextEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          sendMessage();
+        }
       });
     }
     if (document.readyState === 'loading') {
